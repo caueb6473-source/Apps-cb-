@@ -1,0 +1,336 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Guia para instalar Linux</title>
+<meta name="claude:search" content="Guia interativo para instalar Linux do backup aos ajustes finais, com sete etapas, escolha entre manter ou substituir o Windows e soluções para problemas comuns.">
+<style>
+:root{--bg:#eef2f6;--card:#fff;--ink:#172230;--mut:#556477;--line:#c9d3de;--ac:#0b6b58;--on:#fff;--warn:#fff1cc;--warnink:#5c4100;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#111a24;--card:#1a2633;--ink:#e8eef5;--mut:#9fb0c3;--line:#33465a;--ac:#54d1b3;--on:#06261f;--warn:#3d3112;--warnink:#ffe29a}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#111a24;--card:#1a2633;--ink:#e8eef5;--mut:#9fb0c3;--line:#33465a;--ac:#54d1b3;--on:#06261f;--warn:#3d3112;--warnink:#ffe29a}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 system-ui,sans-serif}
+main{max-width:36rem;margin:auto;padding:1.25rem}
+h1{font-size:1.1rem;margin:0 0 .75rem}
+h2{font-size:1.7rem;line-height:1.2;margin:.25rem 0 .75rem}
+nav{display:flex;gap:4px}
+nav button{flex:1;min-width:0;padding:.5rem 0;border:0;border-bottom:6px solid var(--line);border-radius:0;background:none;color:var(--mut)}
+nav button.ok{border-color:var(--ac)}
+nav button[aria-current]{color:var(--ink);font-weight:700;border-color:var(--ink)}
+.mut{color:var(--mut);font-size:.9rem}
+section{background:var(--card);padding:1.25rem;border-radius:10px;margin:1rem 0}
+.alerta{background:var(--warn);color:var(--warnink);padding:.75rem 1rem;border-radius:6px}
+section label{display:flex;gap:.75rem;align-items:center;border:2px solid var(--line);border-radius:8px;padding:.85rem}
+input{width:1.3rem;height:1.3rem;flex:none;accent-color:var(--ac)}
+button{font:inherit;cursor:pointer;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:8px;padding:.7rem 1.1rem}
+button:disabled{opacity:.4;cursor:default}
+button:focus-visible,input:focus-visible{outline:3px solid var(--ac);outline-offset:2px}
+.acoes{display:flex;justify-content:space-between;gap:.75rem}
+#proxima{background:var(--ac);color:var(--on);border-color:var(--ac)}
+select{font:inherit;max-width:100%;padding:.4rem;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:6px}
+pre{overflow-x:auto;background:var(--bg);padding:.75rem;border-radius:6px;font-size:.85rem}
+ul,ol{padding-left:1.25rem}li{margin:.4rem 0}
+details{border-bottom:1px solid var(--line);padding:.6rem 0}summary{cursor:pointer}
+</style>
+</head>
+<body>
+<main>
+<svg viewBox="0 0 360 200" role="img" aria-label="Computador antigo e uma raposinha" style="width:100%;border-radius:14px">
+<rect width="360" height="200" fill="#243b63"/><circle cx="310" cy="40" r="18" fill="#ffe08a"/><rect y="165" width="360" height="35" fill="#9a6a45"/>
+<rect x="45" y="30" width="160" height="115" rx="12" fill="#d9ceb0"/><rect x="60" y="44" width="130" height="84" rx="8" fill="#102a1c"/>
+<text x="72" y="82" fill="#7dff9b" font-family="monospace" font-size="22">Linux</text><text x="72" y="106" fill="#7dff9b" font-family="monospace" font-size="18">&gt; _</text>
+<path d="M105 145h40l8 12H97z" fill="#b9ad8d"/><rect x="50" y="160" width="150" height="18" rx="4" fill="#d9ceb0"/><path d="M60 169h130" stroke="#8f8465" stroke-width="7" stroke-dasharray="8 4"/>
+<path d="M285 165q55-5 42-55-5 32-42 30z" fill="#e8752f"/><ellipse cx="268" cy="142" rx="27" ry="33" fill="#e8752f"/><ellipse cx="264" cy="152" rx="14" ry="21" fill="#fff3e0"/>
+<path d="M238 80l4-34 24 22 24-22 4 34q-2 32-28 34-26-2-28-34z" fill="#e8752f"/><path d="M244 88q22 2 22 24-20-3-22-24m44 0q-22 2-22 24 20-3 22-24" fill="#fff3e0"/>
+<circle cx="255" cy="83" r="4" fill="#222"/><circle cx="277" cy="83" r="4" fill="#222"/><circle cx="266" cy="100" r="5" fill="#222"/>
+</svg>
+<h1>Como instalar Linux</h1>
+<p><label for="idioma">🌐</label> <select id="idioma" aria-label="Idioma / Language"><option value="pt">Português</option><option value="en">English</option><option value="es">Español</option><option value="ja">日本語</option><option value="zh-CN">简体中文</option><option value="ko">한국어</option><option value="th">ไทย</option><option value="hi">हिन्दी</option></select></p>
+<p><label for="modo">Quero:</label> <select id="modo"><option value="dual">manter o Windows e ter Linux também</option><option value="unico">substituir o Windows pelo Linux</option></select></p>
+<nav id="trilha" aria-label="Etapas"></nav>
+<p class="mut" id="progresso"></p>
+<section>
+<h2 id="titulo"></h2>
+<div id="texto"></div>
+<p class="alerta"><strong>Atenção:</strong> <span id="alerta"></span></p>
+<label><input type="checkbox" id="check"><span id="tarefa"></span></label>
+</section>
+<div class="acoes"><button id="anterior">Voltar</button><button id="proxima">Próxima etapa</button></div>
+<h2>Deu problema?</h2>
+<div id="ajuda"></div>
+<p><button id="reiniciar">Recomeçar o guia</button></p>
+</main>
+<script>
+const etapas = [
+{id:"preparo",titulo:"Prepare o computador",alerta:"A instalação pode apagar dados. Não continue sem backup em outro disco ou na nuvem.",tarefa:"Fiz backup e guardei o que precisava",
+ html:m=>`<ul><li>Copie documentos, fotos e senhas para um HD externo ou para a nuvem, e abra alguns arquivos para conferir.</li><li>Separe um pendrive de 8 GB ou mais, o carregador e, se possível, outro aparelho para consultar este guia.</li><li>No Windows, veja se a criptografia do dispositivo (BitLocker) está ativa. Se estiver, salve a chave de recuperação (em account.microsoft.com/devices/recoverykey).</li>${m.dual?"<li>Libere espaço: o ideal é ter pelo menos 50 GB livres para o Linux.</li>":""}</ul>`},
+{id:"escolha",titulo:"Escolha a distribuição",alerta:"Confira os requisitos atuais no site oficial antes de baixar.",tarefa:"Escolhi a distribuição",
+ html:m=>`<ul><li><b>Linux Mint Cinnamon:</b> boa primeira opção, parecida com o Windows.</li><li><b>Ubuntu:</b> muito popular e com bastante material de ajuda; costuma pedir mais memória.</li><li><b>Computador fraco:</b> experimente o Linux Mint Xfce.</li></ul>`},
+{id:"download",titulo:"Baixe e confira o arquivo ISO",alerta:"Baixe somente do site oficial: linuxmint.com ou ubuntu.com/download.",tarefa:"Baixei o arquivo ISO e conferi",
+ html:m=>`<ul><li>Para a maioria dos PCs com processador Intel ou AMD, escolha a versão de 64 bits (amd64).</li><li>Para conferir se o download não veio corrompido, abra o Prompt de Comando na pasta do arquivo e rode:</li></ul><pre>certutil -hashfile nome-do-arquivo.iso SHA256</pre><p>O resultado deve ser igual ao código SHA256 publicado pelo projeto.</p>`},
+{id:"pendrive",titulo:"Grave o pendrive",alerta:"A gravação apaga tudo no pendrive. Confira se selecionou o dispositivo certo.",tarefa:"Gravei o pendrive sem erros",
+ html:m=>`<ol><li>Baixe o Rufus (rufus.ie) no Windows, ou o balenaEtcher (etcher.balena.io).</li><li>Conecte o pendrive e abra o programa.</li><li>Selecione o arquivo ISO e depois o pendrive.</li><li>Inicie, mantenha as opções sugeridas e espere terminar.</li></ol>`},
+{id:"teste",titulo:"Inicie pelo pendrive e teste",alerta:"Não altere opções da BIOS que você não conhece.",tarefa:"Testei Wi-Fi, som, tela e teclado",
+ html:m=>`<ol><li>No Windows, segure Shift ao clicar em Reiniciar e escolha “Usar um dispositivo”.</li><li>Se não aparecer, desligue, ligue e aperte repetidamente a tecla do menu de boot. Comuns: Dell F12, HP Esc ou F9, Lenovo F12, Acer F12, Asus Esc ou F8.</li><li>Escolha o pendrive e depois a opção de iniciar ou experimentar o Linux.</li><li>Teste Wi-Fi, som, tela, teclado e touchpad.</li></ol>`},
+{id:"instalacao",titulo:"Instale o Linux",alerta:"Antes de confirmar, leia o resumo de discos. Se algo não estiver claro, pare e peça ajuda.",tarefa:"O instalador terminou",
+ html:m=>`<ol><li>Na área de trabalho, abra o ícone de instalar.</li><li>Escolha idioma e teclado (em geral, Português do Brasil ABNT2) e conecte à internet.</li><li>${m.dual?"No tipo de instalação, escolha <b>instalar ao lado do Windows</b> e ajuste o espaço de cada um. Se essa opção não aparecer, pare: não escolha apagar o disco.":"No tipo de instalação, escolha <b>apagar o disco e instalar</b>. Isso remove o Windows e todos os arquivos. Confira qual disco está selecionado."}</li><li>Crie seu usuário e uma senha que você não vá esquecer.</li><li>Confirme, aguarde, reinicie e retire o pendrive quando for pedido.</li></ol>`},
+{id:"final",titulo:"Ajustes depois de instalar",alerta:"Guarde o backup até confirmar que tudo funciona.",tarefa:"Atualizei o sistema e está tudo funcionando",
+ html:m=>`<ul><li>Abra o Gerenciador de Atualizações e instale tudo. Pelo terminal:</li></ul><pre>sudo apt update &amp;&amp; sudo apt upgrade</pre><ul><li>Procure o Gerenciador de Drivers (ou “Drivers adicionais”), principalmente com placa de vídeo NVIDIA.</li><li>Instale programas pela loja de aplicativos do sistema.</li><li>Configure um backup automático (no Mint, o Timeshift protege os arquivos do sistema, não substitui o backup pessoal).</li>${m.dual?"<li>Reinicie e confira se o Windows também abre.</li>":""}</ul>`}
+];
+
+const ajudas = [
+["O pendrive não aparece no boot","Use outra porta USB, grave o pendrive de novo e tente o menu de boot pelo Windows (Shift + Reiniciar)."],
+["Tela preta ao iniciar","No menu do pendrive, escolha o modo de compatibilidade."],
+["O instalador não mostra o disco ou o Windows","Não apague nada. Pode ser criptografia ou o modo de armazenamento (RST/RAID). Procure ajuda informando o modelo do computador."],
+["Sem Wi-Fi","Use cabo de rede ou o celular por USB e procure no Gerenciador de Drivers."],
+["O computador vai direto para o Windows","Abra o menu de boot e escolha a entrada do Linux (ubuntu). Depois ajuste a ordem de inicialização na BIOS."]
+];
+
+const CHAVE = "guia-linux-v2", $ = id => document.getElementById(id);
+let est = {atual:0, feitas:0, dual:true};
+try { Object.assign(est, JSON.parse(localStorage.getItem(CHAVE)) || {}); } catch (e) {}
+
+function desenhar(rolar) {
+  const i = est.atual, e = etapas[i], ok = i < est.feitas;
+  try { localStorage.setItem(CHAVE, JSON.stringify(est)); } catch (x) {}
+  $("titulo").textContent = e.titulo;
+  $("texto").innerHTML = e.html(est);
+  $("alerta").textContent = e.alerta;
+  $("tarefa").textContent = e.tarefa;
+  $("check").checked = $("check").disabled = ok;
+  $("progresso").textContent = est.feitas === etapas.length ? TXT[est.lang].fim : TXT[est.lang].prog(i+1, etapas.length, est.feitas);
+  $("anterior").disabled = i === 0;
+  $("proxima").disabled = !ok || i === etapas.length - 1;
+  $("trilha").replaceChildren(...etapas.map((et, n) => {
+    const b = document.createElement("button");
+    b.textContent = n + 1;
+    b.setAttribute("aria-label", `${n+1}: ${et.titulo}`);
+    if (n < est.feitas) b.className = "ok";
+    if (n === i) b.setAttribute("aria-current", "step");
+    b.disabled = n > est.feitas;
+    b.onclick = () => { est.atual = n; desenhar(); };
+    return b;
+  }));
+  if (rolar) scrollTo(0, 0);
+}
+
+const pre1 = "<pre>certutil -hashfile file.iso SHA256</pre>", pre2 = "<pre>sudo apt update &amp;&amp; sudo apt upgrade</pre>";
+const ol = a => `<ol>${a.map(x => `<li>${x}</li>`).join("")}</ol>`, ul = a => `<ul>${a.map(x => `<li>${x}</li>`).join("")}</ul>`;
+
+const TXT = {
+pt: {ui:["Como instalar Linux","Quero:","manter o Windows e ter Linux também","substituir o Windows pelo Linux","Atenção:","Voltar","Próxima etapa","Recomeçar o guia","Deu problema?"],
+ fim:"Guia concluído. Bom proveito do seu Linux!", prog:(a,t,f)=>`Etapa ${a} de ${t}. Tarefas concluídas: ${f}.`,
+ etapas: etapas.map(e => [e.titulo, e.alerta, e.tarefa, e.html]), ajudas},
+en: {ui:["How to install Linux","I want to:","keep Windows and add Linux","replace Windows with Linux","Warning:","Back","Next step","Restart the guide","Having trouble?"],
+ fim:"Guide complete. Enjoy your Linux!", prog:(a,t,f)=>`Step ${a} of ${t}. Tasks done: ${f}.`,
+ etapas:[
+ ["Prepare the computer","Installing can erase data. Do not continue without a backup on another drive or in the cloud.","I backed up what I need",m=>ul(["Copy documents, photos and passwords to an external drive or the cloud, and open a few files to check them.","Get a USB stick (8 GB or more), the charger and, if possible, another device to read this guide.","In Windows, check whether device encryption (BitLocker) is on. If so, save the recovery key (account.microsoft.com/devices/recoverykey).",...(m.dual?["Free up space: ideally at least 50 GB for Linux."]:[])])],
+ ["Choose a distribution","Check the current requirements on the official site before downloading.","I chose a distribution",()=>ul(["<b>Linux Mint Cinnamon:</b> a good first choice, similar to Windows.","<b>Ubuntu:</b> very popular with lots of help available; usually needs more memory.","<b>Weak computer:</b> try Linux Mint Xfce."])],
+ ["Download and check the ISO","Download only from the official site: linuxmint.com or ubuntu.com/download.","I downloaded and checked the ISO",()=>ul(["For most Intel or AMD PCs, choose the 64-bit (amd64) version.","To check the download, open Command Prompt in the file's folder and run this with your file name:"])+pre1+"<p>The result must match the SHA256 code published by the project.</p>"],
+ ["Write the USB stick","Writing erases everything on the USB stick. Check that you selected the right device.","The USB stick was written without errors",()=>ol(["Download Rufus (rufus.ie) on Windows, or balenaEtcher (etcher.balena.io).","Plug in the USB stick and open the program.","Select the ISO file, then the USB stick.","Start, keep the suggested options and wait."])],
+ ["Boot from USB and test","Do not change BIOS options you do not understand.","I tested Wi-Fi, sound, screen and keyboard",()=>ol(["In Windows, hold Shift while clicking Restart and choose “Use a device”.","If that fails, power on and press the boot menu key repeatedly. Common ones: Dell F12, HP Esc or F9, Lenovo F12, Acer F12, Asus Esc or F8.","Pick the USB stick, then the option to start or try Linux.","Test Wi-Fi, sound, screen, keyboard and touchpad."])],
+ ["Install Linux","Read the disk summary before confirming. If anything is unclear, stop and ask for help.","The installer finished",m=>ol(["Open the install icon on the desktop.","Choose language and keyboard layout, and connect to the internet.",m.dual?"Choose <b>install alongside Windows</b> and set the space for each. If the option is missing, stop: do not erase the disk.":"Choose <b>erase disk and install</b>. This removes Windows and all files. Check which disk is selected.","Create your user and a password you will remember.","Confirm, wait, restart and remove the USB stick when asked."])],
+ ["After installing","Keep your backup until you confirm everything works.","The system is updated and working",m=>ul(["Open the Update Manager and install everything. In the terminal:"])+pre2+ul(["Check the Driver Manager (or “Additional Drivers”), especially with NVIDIA graphics.","Install programs from the system's app store.","Set up backups (Mint's Timeshift protects system files, not your personal files).",...(m.dual?["Restart and check that Windows still opens."]:[])])]],
+ ajudas:[["The USB stick is not in the boot menu","Try another port, write the stick again and use Shift + Restart in Windows."],["Black screen at startup","Choose compatibility mode in the USB menu."],["The installer does not show the disk or Windows","Erase nothing. It may be encryption or the storage mode (RST/RAID). Ask for help with your computer model."],["No Wi-Fi","Use a network cable or phone USB tethering, then check the Driver Manager."],["It goes straight to Windows","Open the boot menu and choose the Linux entry (ubuntu). Then adjust the boot order in the BIOS."]]},
+es: {ui:["Cómo instalar Linux","Quiero:","conservar Windows y añadir Linux","reemplazar Windows por Linux","Atención:","Volver","Siguiente paso","Reiniciar la guía","¿Algún problema?"],
+ fim:"Guía completada. ¡Disfruta tu Linux!", prog:(a,t,f)=>`Paso ${a} de ${t}. Tareas completadas: ${f}.`,
+ etapas:[
+ ["Prepara el equipo","La instalación puede borrar datos. No sigas sin una copia en otro disco o en la nube.","Hice copia de lo que necesito",m=>ul(["Copia documentos, fotos y contraseñas a un disco externo o a la nube, y abre algunos para comprobarlos.","Ten un USB de 8 GB o más, el cargador y, si puedes, otro aparato para leer esta guía.","En Windows, mira si el cifrado del dispositivo (BitLocker) está activo. Si lo está, guarda la clave de recuperación (account.microsoft.com/devices/recoverykey).",...(m.dual?["Libera espacio: lo ideal es al menos 50 GB para Linux."]:[])])],
+ ["Elige la distribución","Revisa los requisitos actuales en el sitio oficial antes de descargar.","Elegí la distribución",()=>ul(["<b>Linux Mint Cinnamon:</b> buena primera opción, parecida a Windows.","<b>Ubuntu:</b> muy popular y con mucha ayuda; suele pedir más memoria.","<b>Equipo modesto:</b> prueba Linux Mint Xfce."])],
+ ["Descarga y verifica la ISO","Descarga solo del sitio oficial: linuxmint.com o ubuntu.com/download.","Descargué y verifiqué la ISO",()=>ul(["Para la mayoría de los PC Intel o AMD, elige la versión de 64 bits (amd64).","Para verificar la descarga, abre el Símbolo del sistema en la carpeta del archivo y ejecuta esto con el nombre de tu archivo:"])+pre1+"<p>El resultado debe coincidir con el código SHA256 publicado por el proyecto.</p>"],
+ ["Graba el USB","La grabación borra todo el USB. Comprueba que elegiste el dispositivo correcto.","Grabé el USB sin errores",()=>ol(["Descarga Rufus (rufus.ie) en Windows, o balenaEtcher (etcher.balena.io).","Conecta el USB y abre el programa.","Selecciona la ISO y luego el USB.","Inicia, deja las opciones sugeridas y espera."])],
+ ["Arranca desde el USB y prueba","No cambies opciones de la BIOS que no conozcas.","Probé Wi-Fi, sonido, pantalla y teclado",()=>ol(["En Windows, mantén Shift al pulsar Reiniciar y elige “Usar un dispositivo”.","Si no funciona, enciende y pulsa repetidamente la tecla del menú de arranque. Comunes: Dell F12, HP Esc o F9, Lenovo F12, Acer F12, Asus Esc o F8.","Elige el USB y la opción de iniciar o probar Linux.","Prueba Wi-Fi, sonido, pantalla, teclado y panel táctil."])],
+ ["Instala Linux","Lee el resumen de discos antes de confirmar. Si algo no está claro, detente y pide ayuda.","El instalador terminó",m=>ol(["Abre el icono de instalar del escritorio.","Elige idioma y teclado, y conéctate a internet.",m.dual?"Elige <b>instalar junto a Windows</b> y ajusta el espacio de cada uno. Si no aparece, detente: no borres el disco.":"Elige <b>borrar el disco e instalar</b>. Esto elimina Windows y todos los archivos. Comprueba qué disco está seleccionado.","Crea tu usuario y una contraseña que recuerdes.","Confirma, espera, reinicia y retira el USB cuando se pida."])],
+ ["Ajustes finales","Conserva la copia hasta confirmar que todo funciona.","El sistema está actualizado y funciona",m=>ul(["Abre el Gestor de actualizaciones e instala todo. En la terminal:"])+pre2+ul(["Revisa el Gestor de controladores (o “Controladores adicionales”), sobre todo con gráficas NVIDIA.","Instala programas desde la tienda de aplicaciones.","Configura copias de seguridad (Timeshift de Mint protege el sistema, no tus archivos personales).",...(m.dual?["Reinicia y comprueba que Windows también abre."]:[])])]],
+ ajudas:[["El USB no aparece en el arranque","Prueba otro puerto, vuelve a grabarlo y usa Shift + Reiniciar en Windows."],["Pantalla negra al iniciar","Elige el modo de compatibilidad en el menú del USB."],["El instalador no muestra el disco o Windows","No borres nada. Puede ser el cifrado o el modo de almacenamiento (RST/RAID). Pide ayuda indicando el modelo del equipo."],["Sin Wi-Fi","Usa cable de red o comparte internet del celular por USB y revisa el Gestor de controladores."],["Entra directo a Windows","Abre el menú de arranque y elige la entrada de Linux (ubuntu). Luego ajusta el orden en la BIOS."]]}
+};
+
+function mk(d) {
+  const [livre, lado, apagar, win] = d.x;
+  return {ui:d.ui, fim:d.fim, prog:(a,t,f) => d.prog.replace("{a}",a).replace("{t}",t).replace("{f}",f), ajudas:d.h,
+    etapas:d.s.map(([titulo, alerta, tarefa, itens], n) => [titulo, alerta, tarefa, m => {
+      if (n === 0) return ul(m.dual ? [...itens, livre] : itens);
+      if (n === 2) return ul(itens) + pre1;
+      if (n === 5) return ol([itens[0], m.dual ? lado : apagar, itens[1]]);
+      if (n === 6) return pre2 + ul(m.dual ? [...itens, win] : itens);
+      return n === 1 ? ul(itens) : ol(itens);
+    }])};
+}
+
+TXT.ja = mk({ui:["Linuxのインストール方法","目的：","Windowsを残してLinuxを追加","WindowsをLinuxに置き換える","注意：","戻る","次へ","最初からやり直す","困ったときは"], fim:"ガイド完了です。Linuxを楽しんでください！", prog:"ステップ {a}/{t}　完了：{f}",
+s:[["パソコンの準備","インストールでデータが消える可能性があります。必ず先にバックアップしてください。","バックアップしました",["大切なファイルとパスワードを外付けドライブやクラウドに保存する","8GB以上のUSBメモリを用意する","BitLockerが有効なら回復キーを保存する（account.microsoft.com/devices/recoverykey）"]],
+["ディストリビューションを選ぶ","公式サイトで動作環境を確認してください。","選びました",["Linux Mint Cinnamon：初心者向けでWindowsに似ている","Ubuntu：利用者が多く情報が豊富","古いパソコン：Linux Mint Xfce"]],
+["ISOをダウンロードして確認","公式サイト（linuxmint.com、ubuntu.com/download）からのみ入手してください。","確認しました",["多くのPCは64ビット版（amd64）を選ぶ","次のコマンドの結果が公式のSHA256と一致するか確認する"]],
+["USBメモリに書き込む","USBメモリの中身はすべて消えます。","書き込みました",["Rufus（rufus.ie）かbalenaEtcherを入手する","ISOとUSBメモリを選ぶ","開始して完了を待つ"]],
+["USBから起動して試す","分からないBIOS設定は変更しないでください。","動作を確認しました",["Shiftを押しながら再起動し「デバイスの使用」を選ぶ","または起動時にブートメニューキー（F12、F9、Escなど）を押す","Wi-Fi、音、画面、キーボードを確認する"]],
+["Linuxをインストール","確定前にディスクの内容を確認し、不明なら中止してください。","インストールが終わりました",["インストーラーを開き、言語とキーボードを選ぶ","ユーザーを作成し、再起動してUSBを抜く"]],
+["インストール後の設定","動作確認が終わるまでバックアップを保管してください。","更新して確認しました",["システムを更新する（上のコマンド）","ドライバーを確認する","バックアップを設定する"]]],
+x:["Linux用に50GB以上の空きを作る","「Windowsと共存してインストール」を選ぶ。表示されなければ中止する","「ディスクを削除してインストール」を選ぶ（すべて消えます）","Windowsも起動できるか確認する"],
+h:[["USBが起動しない","別のポートを試し、書き込み直してください。"],["画面が真っ黒","互換モードを選んでください。"],["ディスクが表示されない","何も消さず、機種名を添えて相談してください。"],["Wi-Fiがない","有線かスマホのUSBテザリングを使ってください。"],["Windowsが直接起動する","ブートメニューでLinuxを選んでください。"]]});
+
+TXT["zh-CN"] = mk({ui:["如何安装 Linux","我想要：","保留 Windows 并添加 Linux","用 Linux 替换 Windows","注意：","上一步","下一步","重新开始","遇到问题？"], fim:"教程完成，祝你使用愉快！", prog:"第 {a}/{t} 步，已完成：{f}",
+s:[["准备电脑","安装可能清除数据，请务必先备份。","我已备份",["把重要文件和密码备份到移动硬盘或云端","准备一个 8GB 以上的 U 盘","如已启用 BitLocker，请保存恢复密钥（account.microsoft.com/devices/recoverykey）"]],
+["选择发行版","请在官网查看配置要求。","我已选好",["Linux Mint Cinnamon：适合新手，类似 Windows","Ubuntu：用户多，资料丰富","老电脑：Linux Mint Xfce"]],
+["下载并校验 ISO","只从官网下载（linuxmint.com、ubuntu.com/download）。","我已下载并校验",["多数电脑选择 64 位（amd64）版本","运行下面的命令，结果应与官方 SHA256 一致"]],
+["制作启动 U 盘","U 盘中的内容会全部清除。","U 盘已制作好",["下载 Rufus（rufus.ie）或 balenaEtcher","选择 ISO 文件和 U 盘","开始写入并等待完成"]],
+["从 U 盘启动并试用","不要修改不了解的 BIOS 设置。","我已测试",["按住 Shift 点击重启，选择“使用设备”","或开机时按启动菜单键（F12、F9、Esc 等）","测试 Wi-Fi、声音、屏幕和键盘"]],
+["安装 Linux","确认前检查磁盘信息，不确定就停止。","安装已完成",["打开安装程序，选择语言和键盘","创建用户，重启并拔出 U 盘"]],
+["安装后设置","确认一切正常前请保留备份。","已更新并检查",["用上面的命令更新系统","检查驱动程序","设置备份"]]],
+x:["为 Linux 腾出至少 50GB 空间","选择“与 Windows 共存安装”。若没有此选项，请停止","选择“清除整个磁盘并安装”（所有数据会删除）","确认 Windows 仍可启动"],
+h:[["启动菜单没有 U 盘","换一个接口，或重新制作 U 盘。"],["开机黑屏","选择兼容模式。"],["安装程序看不到磁盘","不要删除任何内容，带上电脑型号寻求帮助。"],["没有 Wi-Fi","使用网线或手机 USB 共享网络。"],["直接进入 Windows","在启动菜单中选择 Linux。"]]});
+
+TXT.ko = mk({ui:["Linux 설치 방법","원하는 방식:","Windows를 유지하고 Linux 추가","Windows를 Linux로 교체","주의:","이전","다음","처음부터 다시","문제가 있나요?"], fim:"가이드를 마쳤습니다!", prog:"{a}/{t}단계, 완료: {f}",
+s:[["컴퓨터 준비","설치 중 데이터가 지워질 수 있으니 먼저 백업하세요.","백업했습니다",["중요한 파일과 비밀번호를 외장 드라이브나 클라우드에 저장","8GB 이상의 USB 준비","BitLocker가 켜져 있으면 복구 키 저장 (account.microsoft.com/devices/recoverykey)"]],
+["배포판 선택","공식 사이트에서 사양을 확인하세요.","선택했습니다",["Linux Mint Cinnamon: 초보자용, Windows와 비슷함","Ubuntu: 사용자가 많고 자료가 풍부함","오래된 PC: Linux Mint Xfce"]],
+["ISO 다운로드 및 확인","공식 사이트(linuxmint.com, ubuntu.com/download)에서만 받으세요.","확인했습니다",["대부분의 PC는 64비트(amd64) 선택","아래 명령의 결과가 공식 SHA256과 같은지 확인"]],
+["USB 만들기","USB의 모든 내용이 지워집니다.","USB를 만들었습니다",["Rufus(rufus.ie) 또는 balenaEtcher 다운로드","ISO 파일과 USB 선택","시작하고 완료까지 대기"]],
+["USB로 부팅해 테스트","모르는 BIOS 설정은 바꾸지 마세요.","테스트했습니다",["Shift를 누른 채 다시 시작하고 ‘장치 사용’ 선택","또는 부팅 메뉴 키(F12, F9, Esc 등) 누르기","Wi-Fi, 소리, 화면, 키보드 확인"]],
+["Linux 설치","확정 전에 디스크를 확인하고 불확실하면 중단하세요.","설치가 끝났습니다",["설치 프로그램에서 언어와 키보드 선택","사용자를 만들고 다시 시작한 뒤 USB 제거"]],
+["설치 후 설정","정상 작동을 확인할 때까지 백업을 보관하세요.","업데이트하고 확인했습니다",["위 명령으로 시스템 업데이트","드라이버 확인","백업 설정"]]],
+x:["Linux용 공간 50GB 이상 확보","‘Windows와 함께 설치’ 선택. 이 항목이 없으면 중단","‘디스크를 지우고 설치’ 선택 (모든 데이터 삭제)","Windows도 부팅되는지 확인"],
+h:[["USB가 안 보여요","다른 포트를 쓰거나 USB를 다시 만드세요."],["검은 화면","호환 모드를 선택하세요."],["디스크가 안 보여요","아무것도 지우지 말고 PC 모델을 알려 도움을 받으세요."],["Wi-Fi가 안 돼요","유선 또는 휴대폰 USB 테더링을 쓰세요."],["바로 Windows로 부팅돼요","부팅 메뉴에서 Linux를 선택하세요."]]});
+
+TXT.th = mk({ui:["วิธีติดตั้ง Linux","ฉันต้องการ:","เก็บ Windows และเพิ่ม Linux","แทนที่ Windows ด้วย Linux","คำเตือน:","ย้อนกลับ","ถัดไป","เริ่มใหม่","พบปัญหา?"], fim:"ครบทุกขั้นตอนแล้ว!", prog:"ขั้นตอน {a}/{t} เสร็จแล้ว: {f}",
+s:[["เตรียมคอมพิวเตอร์","การติดตั้งอาจลบข้อมูล ต้องสำรองข้อมูลก่อน","สำรองข้อมูลแล้ว",["สำรองไฟล์และรหัสผ่านไว้ในไดรฟ์ภายนอกหรือคลาวด์","เตรียมแฟลชไดรฟ์ 8GB ขึ้นไป","ถ้าเปิด BitLocker ให้บันทึกคีย์กู้คืน (account.microsoft.com/devices/recoverykey)"]],
+["เลือกดิสโทร","ตรวจสอบสเปกที่เว็บไซต์ทางการ","เลือกแล้ว",["Linux Mint Cinnamon: เหมาะกับมือใหม่ คล้าย Windows","Ubuntu: ผู้ใช้มาก มีข้อมูลช่วยเหลือเยอะ","เครื่องเก่า: Linux Mint Xfce"]],
+["ดาวน์โหลดและตรวจสอบ ISO","ดาวน์โหลดจากเว็บทางการเท่านั้น (linuxmint.com, ubuntu.com/download)","ตรวจสอบแล้ว",["พีซีส่วนใหญ่ใช้รุ่น 64 บิต (amd64)","รันคำสั่งด้านล่าง ผลต้องตรงกับ SHA256 ทางการ"]],
+["สร้างแฟลชไดรฟ์","ข้อมูลในแฟลชไดรฟ์จะถูกลบทั้งหมด","สร้างแล้ว",["ดาวน์โหลด Rufus (rufus.ie) หรือ balenaEtcher","เลือกไฟล์ ISO และแฟลชไดรฟ์","กดเริ่มและรอจนเสร็จ"]],
+["บูตจากแฟลชไดรฟ์และทดสอบ","อย่าแก้การตั้งค่า BIOS ที่ไม่รู้จัก","ทดสอบแล้ว",["กด Shift ค้างแล้วเลือกรีสตาร์ต จากนั้นเลือก “ใช้อุปกรณ์”","หรือกดปุ่มเมนูบูต (F12, F9, Esc) ตอนเปิดเครื่อง","ทดสอบ Wi-Fi เสียง จอ และคีย์บอร์ด"]],
+["ติดตั้ง Linux","ตรวจสอบดิสก์ก่อนยืนยัน ถ้าไม่แน่ใจให้หยุด","ติดตั้งเสร็จแล้ว",["เปิดตัวติดตั้ง เลือกภาษาและคีย์บอร์ด","สร้างผู้ใช้ รีสตาร์ต แล้วถอดแฟลชไดรฟ์"]],
+["ตั้งค่าหลังติดตั้ง","เก็บข้อมูลสำรองไว้จนกว่าจะแน่ใจว่าทุกอย่างใช้ได้","อัปเดตและตรวจสอบแล้ว",["อัปเดตระบบด้วยคำสั่งด้านบน","ตรวจสอบไดรเวอร์","ตั้งค่าการสำรองข้อมูล"]]],
+x:["เผื่อพื้นที่ให้ Linux อย่างน้อย 50GB","เลือกติดตั้งควบคู่กับ Windows ถ้าไม่มีตัวเลือกนี้ให้หยุด","เลือกลบดิสก์และติดตั้ง (ข้อมูลทั้งหมดจะหาย)","ตรวจว่า Windows ยังเปิดได้"],
+h:[["ไม่เห็นแฟลชไดรฟ์","ลองพอร์ตอื่นหรือสร้างใหม่"],["จอดำ","เลือกโหมดความเข้ากันได้"],["ตัวติดตั้งไม่เห็นดิสก์","อย่าลบอะไร ขอความช่วยเหลือโดยแจ้งรุ่นเครื่อง"],["ไม่มี Wi-Fi","ใช้สายแลนหรือแชร์เน็ตจากมือถือผ่าน USB"],["เข้า Windows ทันที","เลือก Linux จากเมนูบูต"]]});
+
+TXT.hi = mk({ui:["Linux कैसे इंस्टॉल करें","मुझे चाहिए:","Windows रखें और Linux जोड़ें","Windows की जगह Linux","चेतावनी:","पीछे","आगे","फिर से शुरू करें","कोई समस्या?"], fim:"गाइड पूरी हुई!", prog:"चरण {a}/{t}, पूरे हुए: {f}",
+s:[["कंप्यूटर तैयार करें","इंस्टॉल करने से डेटा मिट सकता है। पहले बैकअप लें।","मैंने बैकअप ले लिया",["ज़रूरी फ़ाइलें और पासवर्ड बाहरी ड्राइव या क्लाउड में सहेजें","8GB या बड़ी USB ड्राइव लें","BitLocker चालू हो तो रिकवरी कुंजी सहेजें (account.microsoft.com/devices/recoverykey)"]],
+["डिस्ट्रो चुनें","आधिकारिक साइट पर आवश्यकताएँ देखें।","मैंने चुन लिया",["Linux Mint Cinnamon: नए लोगों के लिए, Windows जैसा","Ubuntu: लोकप्रिय, बहुत मदद उपलब्ध","पुराना कंप्यूटर: Linux Mint Xfce"]],
+["ISO डाउनलोड करें और जाँचें","सिर्फ़ आधिकारिक साइट से लें (linuxmint.com, ubuntu.com/download)।","जाँच कर ली",["अधिकतर PC के लिए 64-बिट (amd64) चुनें","नीचे की कमांड का परिणाम आधिकारिक SHA256 से मिलना चाहिए"]],
+["USB तैयार करें","USB का सारा डेटा मिट जाएगा।","USB तैयार है",["Rufus (rufus.ie) या balenaEtcher डाउनलोड करें","ISO फ़ाइल और USB चुनें","शुरू करें और पूरा होने दें"]],
+["USB से बूट करके आज़माएँ","अनजान BIOS सेटिंग न बदलें।","मैंने जाँच लिया",["Shift दबाकर Restart करें और Use a device चुनें","या चालू करते समय बूट मेन्यू कुंजी (F12, F9, Esc) दबाएँ","Wi-Fi, आवाज़, स्क्रीन और कीबोर्ड जाँचें"]],
+["Linux इंस्टॉल करें","पुष्टि से पहले डिस्क जाँचें। संदेह हो तो रुकें।","इंस्टॉल पूरा हुआ",["इंस्टॉलर खोलें, भाषा और कीबोर्ड चुनें","यूज़र बनाएँ, रीस्टार्ट करें और USB निकालें"]],
+["इंस्टॉल के बाद","सब ठीक होने तक बैकअप रखें।","अपडेट और जाँच हो गई",["ऊपर की कमांड से सिस्टम अपडेट करें","ड्राइवर जाँचें","बैकअप सेट करें"]]],
+x:["Linux के लिए कम से कम 50GB खाली करें","Windows के साथ इंस्टॉल करें चुनें। विकल्प न दिखे तो रुकें","डिस्क मिटाकर इंस्टॉल करें चुनें (सारा डेटा मिटेगा)","जाँचें कि Windows भी खुलता है"],
+h:[["USB नहीं दिख रही","दूसरा पोर्ट आज़माएँ या USB दोबारा बनाएँ।"],["काली स्क्रीन","कम्पैटिबिलिटी मोड चुनें।"],["डिस्क नहीं दिख रही","कुछ न मिटाएँ, कंप्यूटर मॉडल बताकर मदद लें।"],["Wi-Fi नहीं","LAN केबल या फ़ोन की USB टेदरिंग लगाएँ।"],["सीधे Windows खुलता है","बूट मेन्यू से Linux चुनें।"]]});
+
+TXT.pt = mk({ui:TXT.pt.ui, fim:"Acabou! Muito bem!", prog:"Passo {a} de {t}. Feitos: {f}",
+s:[["Guarde suas coisas","Pode apagar tudo! Guarde uma cópia antes.","Guardei",["Chame um adulto.","Copie fotos e arquivos para outro lugar.","Pegue um pendrive vazio (8 GB ou mais).","Tem BitLocker? Guarde a chave (account.microsoft.com/devices/recoverykey)."]],
+["Escolha um Linux","Veja se ele roda no seu computador.","Escolhi",["Linux Mint: fácil.","Ubuntu: muito usado.","Computador velho: Mint Xfce."]],
+["Baixe o Linux","Só no site oficial.","Baixei e conferi",["Site: linuxmint.com ou ubuntu.com/download.","Pegue o de 64 bits (amd64).","Rode isto. O código deve ser igual ao do site."]],
+["Faça o pendrive","O pendrive será apagado!","Fiz",["Abra o Rufus (rufus.ie) ou o balenaEtcher.","Escolha o Linux. Escolha o pendrive.","Aperte começar. Espere."]],
+["Experimente","Não mexa no que não conhece.","Testei",["No Windows: segure Shift e clique em Reiniciar. Escolha “Usar um dispositivo”.","Ou ligue e aperte a tecla de boot (F12, F9 ou Esc).","Teste internet, som, tela e teclado."]],
+["Instale","Cuidado! Na dúvida, pare.","Instalei",["Clique em instalar. Escolha o idioma.","Crie nome e senha. Reinicie. Tire o pendrive."]],
+["Arrume tudo","Não jogue a cópia fora ainda.","Funciona",["Atualize com o comando acima.","Veja os drivers.","Faça cópias sempre."]]],
+x:["Deixe 50 GB livres para o Linux.","Escolha “ao lado do Windows”. Não apareceu? Pare.","Escolha “apagar o disco”. Isso apaga TUDO.","Veja se o Windows ainda abre."],
+h:[["Pendrive sumiu","Troque de entrada. Faça o pendrive de novo."],["Tela preta","Escolha o modo de compatibilidade."],["Disco não aparece","Não apague nada. Peça ajuda."],["Sem internet","Use um cabo."],["Só abre o Windows","No menu de boot, escolha o Linux."]]});
+
+TXT.en = mk({ui:TXT.en.ui, fim:"All done! Great job!", prog:"Step {a} of {t}. Done: {f}",
+s:[["Save your things","Everything can be erased! Make a copy first.","I saved them",["Ask a grown-up.","Copy photos and files somewhere else.","Get an empty USB stick (8 GB or more).","Have BitLocker? Save the key (account.microsoft.com/devices/recoverykey)."]],
+["Pick a Linux","Check that it runs on your computer.","I picked one",["Linux Mint: easy.","Ubuntu: very popular.","Old computer: Mint Xfce."]],
+["Download Linux","Only from the official site.","Downloaded and checked",["Site: linuxmint.com or ubuntu.com/download.","Get the 64-bit one (amd64).","Run this. The code must match the site."]],
+["Make the USB stick","The USB stick will be erased!","I made it",["Open Rufus (rufus.ie) or balenaEtcher.","Pick Linux. Pick the USB stick.","Press start. Wait."]],
+["Try it","Do not touch what you do not know.","I tried it",["In Windows: hold Shift and click Restart. Pick “Use a device”.","Or turn on and press the boot key (F12, F9 or Esc).","Test internet, sound, screen and keys."]],
+["Install","Careful! Not sure? Stop.","Installed",["Click install. Pick your language.","Make a name and password. Restart. Remove the USB stick."]],
+["Finish up","Keep your copy for now.","It works",["Update with the command above.","Check the drivers.","Make copies often."]]],
+x:["Leave 50 GB free for Linux.","Pick “alongside Windows”. Not there? Stop.","Pick “erase disk”. This erases EVERYTHING.","Check that Windows still opens."],
+h:[["No USB stick","Try another port. Make the stick again."],["Black screen","Pick compatibility mode."],["No disk","Erase nothing. Ask for help."],["No internet","Use a cable."],["Only Windows opens","In the boot menu, pick Linux."]]});
+
+TXT.es = mk({ui:TXT.es.ui, fim:"¡Listo! ¡Muy bien!", prog:"Paso {a} de {t}. Hechos: {f}",
+s:[["Guarda tus cosas","¡Se puede borrar todo! Haz una copia antes.","Ya guardé",["Llama a un adulto.","Copia fotos y archivos en otro lugar.","Busca un USB vacío (8 GB o más).","¿Tienes BitLocker? Guarda la clave (account.microsoft.com/devices/recoverykey)."]],
+["Elige un Linux","Mira si funciona en tu equipo.","Elegí",["Linux Mint: fácil.","Ubuntu: muy usado.","Equipo viejo: Mint Xfce."]],
+["Descarga Linux","Solo del sitio oficial.","Descargué y revisé",["Sitio: linuxmint.com o ubuntu.com/download.","Toma el de 64 bits (amd64).","Ejecuta esto. El código debe ser igual al del sitio."]],
+["Haz el USB","¡El USB se borrará!","Lo hice",["Abre Rufus (rufus.ie) o balenaEtcher.","Elige Linux. Elige el USB.","Pulsa empezar. Espera."]],
+["Prueba","No toques lo que no conoces.","Probé",["En Windows: mantén Shift y pulsa Reiniciar. Elige “Usar un dispositivo”.","O enciende y pulsa la tecla de arranque (F12, F9 o Esc).","Prueba internet, sonido, pantalla y teclado."]],
+["Instala","¡Cuidado! Si dudas, para.","Instalé",["Pulsa instalar. Elige el idioma.","Crea nombre y clave. Reinicia. Quita el USB."]],
+["Termina","Guarda tu copia todavía.","Funciona",["Actualiza con el comando de arriba.","Revisa los controladores.","Haz copias seguido."]]],
+x:["Deja 50 GB libres para Linux.","Elige “junto a Windows”. ¿No aparece? Para.","Elige “borrar el disco”. Esto borra TODO.","Mira si Windows todavía abre."],
+h:[["No sale el USB","Cambia de puerto. Haz el USB otra vez."],["Pantalla negra","Elige el modo de compatibilidad."],["No sale el disco","No borres nada. Pide ayuda."],["Sin internet","Usa un cable."],["Solo abre Windows","En el menú de arranque, elige Linux."]]});
+
+function facil(k, fim, prog, s, x, h) { TXT[k] = mk({ui:TXT[k].ui, fim, prog, s, x, h}); }
+const BL = " (account.microsoft.com/devices/recoverykey)", SITE = "linuxmint.com / ubuntu.com/download", USB = "Rufus (rufus.ie) / balenaEtcher";
+
+facil("ja","できた！すごい！","{a}/{t}　できた：{f}",
+[["だいじなものをまもる","ぜんぶ消えるかも！先にコピー。","コピーした",["おとなを呼ぶ。","写真とファイルをコピーする。","空のUSB（8GB以上）を用意する。","BitLockerがあるなら、キーを保存"+BL]],
+["Linuxをえらぶ","パソコンで動くか見てね。","えらんだ",["Linux Mint：かんたん。","Ubuntu：人気。","古いパソコン：Mint Xfce。"]],
+["Linuxをもらう","公式サイトだけ。","もらって確かめた",[SITE,"64ビット（amd64）をえらぶ。","下を実行。コードがサイトと同じならOK。"]],
+["USBを作る","USBはぜんぶ消える！","作った",[USB,"LinuxとUSBをえらぶ。","スタート。待つ。"]],
+["ためす","知らないところはさわらない。","ためした",["Shiftを押して再起動。「デバイスの使用」。","または起動キー（F12、F9、Esc）。","ネット、音、画面、キーを確かめる。"]],
+["いれる","気をつけて！迷ったらやめる。","いれた",["インストールを押す。言葉をえらぶ。","名前とパスワード。再起動。USBを抜く。"]],
+["しあげ","コピーはまだ捨てない。","動いた",["上のコマンドで更新。","ドライバーを見る。","よくコピーする。"]]],
+["Linux用に50GBあける。","「Windowsと一緒」をえらぶ。なければやめる。","「ディスクを消す」。ぜんぶ消える。","Windowsも開くか見る。"],
+[["USBがない","別の穴。作り直す。"],["真っ黒","互換モード。"],["ディスクがない","何も消さない。助けを呼ぶ。"],["ネットがない","線でつなぐ。"],["Windowsだけ開く","起動メニューでLinux。"]]);
+
+facil("zh-CN","做完啦！真棒！","第 {a}/{t} 步，完成：{f}",
+[["保存东西","可能全部删掉！先复制一份。","保存好了",["请大人帮忙。","把照片和文件复制到别处。","拿一个空 U 盘（8GB 以上）。","有 BitLocker？保存密钥"+BL]],
+["选一个 Linux","看看电脑能不能用。","选好了",["Linux Mint：简单。","Ubuntu：很常用。","旧电脑：Mint Xfce。"]],
+["下载 Linux","只从官网下载。","下载并检查了",[SITE,"选 64 位（amd64）。","运行下面的命令。代码要和官网一样。"]],
+["做 U 盘","U 盘会被清空！","做好了",[USB,"选 Linux。选 U 盘。","点开始。等一等。"]],
+["试一试","不懂的不要碰。","试过了",["按住 Shift 点重启。选“使用设备”。","或开机按启动键（F12、F9、Esc）。","试网络、声音、屏幕和键盘。"]],
+["安装","小心！不确定就停。","装好了",["点安装。选语言。","设名字和密码。重启。拔掉 U 盘。"]],
+["收尾","备份先别删。","能用了",["用上面的命令更新。","检查驱动。","经常备份。"]]],
+["给 Linux 留 50GB。","选“和 Windows 一起”。没有就停。","选“清除磁盘”。东西会全没。","看看 Windows 还能不能开。"],
+[["找不到 U 盘","换个接口。重新做。"],["黑屏","选兼容模式。"],["找不到磁盘","什么都别删。找人帮忙。"],["没网","用网线。"],["只能进 Windows","在启动菜单选 Linux。"]]);
+
+facil("ko","다 했다! 잘했어요!","{a}/{t}단계, 완료: {f}",
+[["중요한 것 지키기","다 지워질 수 있어요! 먼저 복사해요.","복사했어요",["어른을 불러요.","사진과 파일을 다른 곳에 복사해요.","빈 USB(8GB 이상)를 준비해요.","BitLocker가 있으면 키를 저장해요"+BL]],
+["Linux 고르기","내 컴퓨터에서 되는지 봐요.","골랐어요",["Linux Mint: 쉬워요.","Ubuntu: 많이 써요.","오래된 컴퓨터: Mint Xfce."]],
+["Linux 받기","공식 사이트에서만 받아요.","받고 확인했어요",[SITE,"64비트(amd64)를 골라요.","아래를 실행해요. 코드가 사이트와 같아야 해요."]],
+["USB 만들기","USB는 다 지워져요!","만들었어요",[USB,"Linux와 USB를 골라요.","시작을 눌러요. 기다려요."]],
+["써 보기","모르는 것은 건드리지 마요.","써 봤어요",["Shift를 누르고 다시 시작. ‘장치 사용’을 골라요.","또는 부팅 키(F12, F9, Esc)를 눌러요.","인터넷, 소리, 화면, 키보드를 확인해요."]],
+["설치하기","조심! 잘 모르면 멈춰요.","설치했어요",["설치를 눌러요. 언어를 골라요.","이름과 비밀번호를 만들어요. 다시 시작. USB를 빼요."]],
+["마무리","복사본은 아직 버리지 마요.","잘 돼요",["위 명령으로 업데이트해요.","드라이버를 확인해요.","자주 백업해요."]]],
+["Linux 자리 50GB를 비워요.","‘Windows와 함께’를 골라요. 없으면 멈춰요.","‘디스크 지우기’를 골라요. 모두 지워져요.","Windows도 켜지는지 봐요."],
+[["USB가 안 보여요","다른 구멍에 꽂아요. 다시 만들어요."],["검은 화면","호환 모드."],["디스크가 안 보여요","아무것도 지우지 마요. 도움을 청해요."],["인터넷이 안 돼요","선을 연결해요."],["Windows만 켜져요","부팅 메뉴에서 Linux."]]);
+
+facil("th","เสร็จแล้ว! เก่งมาก!","ขั้น {a}/{t} เสร็จ: {f}",
+[["เก็บของไว้","ของอาจหายหมด! คัดลอกไว้ก่อน","เก็บแล้ว",["เรียกผู้ใหญ่มาช่วย","คัดลอกรูปและไฟล์ไว้ที่อื่น","เตรียม USB เปล่า (8GB ขึ้นไป)","มี BitLocker? เก็บคีย์ไว้"+BL]],
+["เลือก Linux","ดูว่าใช้กับเครื่องเราได้ไหม","เลือกแล้ว",["Linux Mint: ง่าย","Ubuntu: คนใช้เยอะ","เครื่องเก่า: Mint Xfce"]],
+["โหลด Linux","โหลดจากเว็บทางการเท่านั้น","โหลดและตรวจแล้ว",[SITE,"เลือก 64 บิต (amd64)","รันคำสั่งนี้ รหัสต้องตรงกับเว็บ"]],
+["ทำ USB","ของใน USB จะหายหมด!","ทำแล้ว",[USB,"เลือก Linux เลือก USB","กดเริ่ม แล้วรอ"]],
+["ลองใช้","ไม่รู้จัก อย่าแตะ","ลองแล้ว",["กด Shift ค้างแล้วรีสตาร์ต เลือก “ใช้อุปกรณ์”","หรือกดปุ่มบูต (F12, F9, Esc)","ลองเน็ต เสียง จอ และแป้นพิมพ์"]],
+["ติดตั้ง","ระวัง! ไม่แน่ใจให้หยุด","ติดตั้งแล้ว",["กดติดตั้ง เลือกภาษา","ตั้งชื่อและรหัส รีสตาร์ต ถอด USB"]],
+["เก็บงาน","อย่าเพิ่งทิ้งสำเนา","ใช้ได้แล้ว",["อัปเดตด้วยคำสั่งด้านบน","ดูไดรเวอร์","สำรองข้อมูลบ่อย ๆ"]]],
+["เว้นที่ 50GB ให้ Linux","เลือก “คู่กับ Windows” ไม่มีให้หยุด","เลือก “ลบดิสก์” ของจะหายทั้งหมด","ดูว่า Windows ยังเปิดได้"],
+[["ไม่เห็น USB","เปลี่ยนช่อง ทำใหม่"],["จอดำ","เลือกโหมดเข้ากันได้"],["ไม่เห็นดิสก์","อย่าลบอะไร ขอคนช่วย"],["ไม่มีเน็ต","ใช้สาย"],["เปิดแต่ Windows","เลือก Linux ในเมนูบูต"]]);
+
+facil("hi","हो गया! शाबाश!","क़दम {a}/{t}, पूरे: {f}",
+[["अपनी चीज़ें बचाओ","सब मिट सकता है! पहले कॉपी बनाओ।","बचा लिया",["बड़े को बुलाओ।","फ़ोटो और फ़ाइलें कहीं और कॉपी करो।","ख़ाली USB लो (8GB या ज़्यादा)।","BitLocker है? कुंजी सहेजो"+BL]],
+["Linux चुनो","देखो कि तुम्हारे कंप्यूटर पर चलेगा।","चुन लिया",["Linux Mint: आसान।","Ubuntu: बहुत लोग चलाते हैं।","पुराना कंप्यूटर: Mint Xfce।"]],
+["Linux डाउनलोड करो","सिर्फ़ आधिकारिक साइट से।","लेकर जाँच लिया",[SITE,"64-बिट (amd64) लो।","यह चलाओ। कोड साइट जैसा होना चाहिए।"]],
+["USB बनाओ","USB का सब मिट जाएगा!","बना लिया",[USB,"Linux चुनो। USB चुनो।","शुरू दबाओ। रुको।"]],
+["आज़माओ","जो नहीं जानते, उसे मत छुओ।","आज़मा लिया",["Shift दबाकर Restart करो। Use a device चुनो।","या बूट कुंजी (F12, F9, Esc) दबाओ।","इंटरनेट, आवाज़, स्क्रीन और कीबोर्ड देखो।"]],
+["इंस्टॉल करो","सावधान! पक्का न हो तो रुको।","हो गया",["इंस्टॉल दबाओ। भाषा चुनो।","नाम और पासवर्ड बनाओ। रीस्टार्ट। USB निकालो।"]],
+["आख़िरी काम","कॉपी अभी मत फेंको।","चल रहा है",["ऊपर की कमांड से अपडेट करो।","ड्राइवर देखो।","अक्सर बैकअप लो।"]]],
+["Linux के लिए 50GB ख़ाली करो।","Windows के साथ वाला विकल्प चुनो। न दिखे तो रुको।","डिस्क मिटाओ चुनो। सब कुछ मिट जाएगा।","देखो कि Windows अभी खुलता है।"],
+[["USB नहीं दिखती","दूसरा पोर्ट। फिर बनाओ।"],["काली स्क्रीन","कम्पैटिबिलिटी मोड चुनो।"],["डिस्क नहीं दिखती","कुछ मत मिटाओ। मदद माँगो।"],["इंटरनेट नहीं","तार लगाओ।"],["सिर्फ़ Windows खुलता है","बूट मेन्यू में Linux चुनो।"]]);
+
+function idioma() {
+  const L = TXT[est.lang], u = L.ui;
+  document.documentElement.lang = est.lang === "pt" ? "pt-BR" : est.lang;
+  document.title = document.querySelector("h1").textContent = u[0];
+  document.querySelector('label[for="modo"]').textContent = u[1];
+  $("modo").options[0].text = u[2]; $("modo").options[1].text = u[3];
+  document.querySelector(".alerta strong").textContent = u[4];
+  $("anterior").textContent = u[5]; $("proxima").textContent = u[6]; $("reiniciar").textContent = u[7];
+  $("ajuda").previousElementSibling.textContent = u[8];
+  L.etapas.forEach((t, i) => Object.assign(etapas[i], {titulo:t[0], alerta:t[1], tarefa:t[2], html:t[3]}));
+  $("ajuda").innerHTML = L.ajudas.map(a => `<details><summary>${a[0]}</summary><p>${a[1]}</p></details>`).join("");
+}
+if (!TXT[est.lang]) est.lang = "pt";
+$("idioma").value = est.lang;
+$("idioma").onchange = () => { est.lang = $("idioma").value; idioma(); desenhar(); };
+$("modo").value = est.dual ? "dual" : "unico";
+$("modo").onchange = () => {
+  est.dual = $("modo").value === "dual";
+  est.feitas = Math.min(est.feitas, 5); est.atual = Math.min(est.atual, est.feitas);
+  desenhar();
+};
+$("check").onchange = () => { est.feitas = Math.max(est.feitas, est.atual + 1); desenhar(); };
+$("proxima").onclick = () => { est.atual++; desenhar(true); };
+$("anterior").onclick = () => { est.atual--; desenhar(true); };
+$("reiniciar").onclick = () => { est = {atual:0, feitas:0, dual:est.dual, lang:est.lang}; desenhar(true); };
+idioma();
+desenhar();
+</script>
+</body>
+</html>
